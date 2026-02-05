@@ -1,0 +1,189 @@
+% Antigravity Wellness App - Entity Relationship Diagram
+% Compile: pdflatex er_diagram.tex
+
+\documentclass[tikz, border=20pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+
+% App Theme Colors
+\definecolor{terracotta}{RGB}{196, 131, 107}
+\definecolor{cream}{RGB}{255, 250, 245}
+\definecolor{coral}{RGB}{217, 155, 140}
+\definecolor{sage}{RGB}{163, 184, 156}
+\definecolor{lavender}{RGB}{212, 197, 216}
+\definecolor{beige}{RGB}{244, 241, 234}
+
+% Entity Style (Rectangle)
+\tikzstyle{entity} = [rectangle, minimum width=3.5cm, minimum height=1.2cm, 
+    text centered, draw=terracotta, fill=cream, line width=1.5pt, font=\bfseries]
+
+% Weak Entity Style
+\tikzstyle{weakentity} = [rectangle, minimum width=3.5cm, minimum height=1.2cm, 
+    text centered, draw=coral, fill=coral!15, line width=1.5pt, font=\bfseries]
+
+% Relationship Style (Diamond)
+\tikzstyle{relationship} = [diamond, aspect=2, minimum width=2cm, 
+    text centered, draw=sage!80!black, fill=sage!25, line width=1.2pt, font=\small]
+
+% Attribute Style (Ellipse)
+\tikzstyle{attribute} = [ellipse, minimum width=2cm, minimum height=0.8cm, 
+    text centered, draw=lavender!70!black, fill=lavender!20, line width=1pt, font=\footnotesize]
+
+% Primary Key Attribute
+\tikzstyle{pkattribute} = [ellipse, minimum width=2cm, minimum height=0.8cm, 
+    text centered, draw=terracotta, fill=beige, line width=1.5pt, font=\footnotesize\bfseries]
+
+% Arrow styles
+\tikzstyle{link} = [-, thick, terracotta]
+\tikzstyle{arrow} = [-{Stealth[scale=1]}, thick, terracotta]
+
+\begin{document}
+\begin{tikzpicture}[node distance=2cm and 3cm]
+
+% ===== TITLE =====
+\node[font=\Large\bfseries, text=terracotta] (title) {Antigravity Wellness App - ER Diagram};
+
+% ========== ENTITIES ==========
+
+% 1. USER (Central Entity)
+\node (user) [entity, below=1.5cm of title, fill=terracotta!20, minimum width=4cm] {USER};
+
+% 2. PROFILE
+\node (profile) [entity, right=4cm of user] {PROFILE};
+
+% 3. USER SETTINGS
+\node (settings) [entity, left=4cm of user] {USER\_SETTINGS};
+
+% 4. PERIOD LOG
+\node (periodlog) [entity, below left=3cm and 2cm of user] {PERIOD\_LOG};
+
+% 5. DAILY LOG
+\node (dailylog) [entity, below=3cm of user] {DAILY\_LOG};
+
+% 6. COMMUNITY POST
+\node (post) [entity, below right=3cm and 2cm of user] {COMMUNITY\_POST};
+
+% 7. POST COMMENT
+\node (comment) [weakentity, below=2.5cm of post] {POST\_COMMENT};
+
+% 8. POST LIKE
+\node (like) [weakentity, right=3cm of post] {POST\_LIKE};
+
+% 9. ORDER
+\node (order) [entity, right=4cm of profile] {ORDER};
+
+% 10. ORDER ITEM
+\node (orderitem) [weakentity, below=2.5cm of order] {ORDER\_ITEM};
+
+% ========== RELATIONSHIPS ==========
+
+% 11. User HAS Profile
+\node (hasprofile) [relationship, right=1.5cm of user] {has};
+
+% 12. User HAS Settings
+\node (hassettings) [relationship, left=1.5cm of user] {has};
+
+% 13. User LOGS Period
+\node (logsperiod) [relationship, below left=1.2cm and 0.5cm of user] {logs};
+
+% 14. User LOGS Daily
+\node (logsdaily) [relationship, below=1.2cm of user] {logs};
+
+% 15. User CREATES Post
+\node (creates) [relationship, below right=1.2cm and 0.5cm of user] {creates};
+
+% 16. Post HAS Comments
+\node (hascomments) [relationship, below=1cm of post] {has};
+
+% 17. Post HAS Likes
+\node (haslikes) [relationship, right=1cm of post] {receives};
+
+% 18. User PLACES Order
+\node (places) [relationship, above=1cm of order] {places};
+
+% 19. Order CONTAINS Items
+\node (contains) [relationship, below=1cm of order] {contains};
+
+% ========== KEY ATTRIBUTES ==========
+
+% 20. User ID (PK)
+\node (userid) [pkattribute, above=1cm of user] {user\_id (PK)};
+
+% 21. Period Log Date
+\node (startdate) [attribute, left=1.5cm of periodlog] {start\_date};
+
+% 22. Daily Log Date
+\node (logdate) [attribute, left=1.5cm of dailylog] {log\_date};
+
+% 23. Post Content
+\node (content) [attribute, below left=1cm and 1.5cm of post] {content};
+
+% 24. Order Status
+\node (status) [attribute, above right=0.8cm and 1cm of order] {status};
+
+% 25. Anonymous Flag
+\node (anon) [attribute, above=1cm of post] {is\_anonymous};
+
+% ========== CONNECTIONS ==========
+
+% User connections
+\draw [link] (user) -- (hasprofile);
+\draw [link] (hasprofile) -- (profile);
+\draw [link] (user) -- (hassettings);
+\draw [link] (hassettings) -- (settings);
+\draw [link] (user) -- (logsperiod);
+\draw [link] (logsperiod) -- (periodlog);
+\draw [link] (user) -- (logsdaily);
+\draw [link] (logsdaily) -- (dailylog);
+\draw [link] (user) -- (creates);
+\draw [link] (creates) -- (post);
+
+% Post connections
+\draw [link] (post) -- (hascomments);
+\draw [link] (hascomments) -- (comment);
+\draw [link] (post) -- (haslikes);
+\draw [link] (haslikes) -- (like);
+
+% Order connections
+\draw [link] (profile) -- (places);
+\draw [link] (places) -- (order);
+\draw [link] (order) -- (contains);
+\draw [link] (contains) -- (orderitem);
+
+% Attribute connections
+\draw [link] (user) -- (userid);
+\draw [link] (periodlog) -- (startdate);
+\draw [link] (dailylog) -- (logdate);
+\draw [link] (post) -- (content);
+\draw [link] (order) -- (status);
+\draw [link] (post) -- (anon);
+
+% ========== CARDINALITY LABELS ==========
+\node[font=\scriptsize, above right=-0.2cm and 0.3cm of user] {1};
+\node[font=\scriptsize, above left=-0.2cm and 0.3cm of profile] {1};
+\node[font=\scriptsize, above left=-0.2cm and 0.3cm of settings] {1};
+\node[font=\scriptsize, below left=-0.3cm and 0.2cm of user] {1};
+\node[font=\scriptsize, above right=-0.2cm and 0.2cm of periodlog] {N};
+\node[font=\scriptsize, above=-0.2cm of dailylog] {N};
+\node[font=\scriptsize, above left=-0.2cm and 0.2cm of post] {N};
+\node[font=\scriptsize, above=-0.2cm of comment] {N};
+\node[font=\scriptsize, left=-0.2cm of like] {N};
+\node[font=\scriptsize, left=-0.2cm of order] {N};
+\node[font=\scriptsize, above=-0.2cm of orderitem] {N};
+
+% ========== LEGEND ==========
+\node[draw=terracotta, rounded corners=5pt, fill=cream, line width=1pt,
+    below=6cm of dailylog, text width=8cm, align=left, font=\small] (legend) {
+    \textbf{Legend}\\[0.3cm]
+    \begin{tabular}{ll}
+    \tikz\node[entity, scale=0.4]{};  & Strong Entity \\[0.2cm]
+    \tikz\node[weakentity, scale=0.4]{};  & Weak Entity \\[0.2cm]
+    \tikz\node[relationship, scale=0.35]{};  & Relationship \\[0.2cm]
+    \tikz\node[pkattribute, scale=0.4]{};  & Primary Key \\[0.2cm]
+    \tikz\node[attribute, scale=0.4]{};  & Attribute \\[0.2cm]
+    \end{tabular}
+};
+
+\end{tikzpicture}
+\end{document}

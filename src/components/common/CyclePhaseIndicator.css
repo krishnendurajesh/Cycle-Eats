@@ -1,0 +1,95 @@
+.cycle-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.cycle-ring-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cycle-indicator-large .cycle-ring-container {
+    width: 180px;
+    height: 180px;
+}
+
+.cycle-indicator-medium .cycle-ring-container {
+    width: 120px;
+    height: 120px;
+}
+
+.cycle-indicator-small .cycle-ring-container {
+    width: 80px;
+    height: 80px;
+}
+
+.cycle-ring {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.cycle-ring-bg {
+    stroke: var(--color-secondary);
+}
+
+.cycle-ring-progress {
+    transition: stroke-dashoffset 1s ease-out;
+    filter: drop-shadow(0 0 8px currentColor);
+}
+
+.cycle-ring-content {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+}
+
+.cycle-emoji {
+    font-size: 2rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.cycle-indicator-medium .cycle-emoji {
+    font-size: 1.5rem;
+}
+
+.cycle-indicator-small .cycle-emoji {
+    font-size: 1rem;
+}
+
+.cycle-day {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-secondary);
+}
+
+.cycle-indicator-small .cycle-day {
+    font-size: var(--font-size-xs);
+}
+
+.cycle-info {
+    text-align: center;
+}
+
+.cycle-phase-name {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-xs);
+}
+
+.cycle-description {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    max-width: 250px;
+}
+
+.cycle-indicator-small .cycle-info {
+    display: none;
+}

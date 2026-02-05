@@ -1,0 +1,149 @@
+% Antigravity Wellness App - User Experience Flowchart
+% Compile: pdflatex flowchart.tex
+
+\documentclass[tikz, border=20pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+% App Theme Colors
+\definecolor{terracotta}{RGB}{196, 131, 107}
+\definecolor{cream}{RGB}{255, 250, 245}
+\definecolor{coral}{RGB}{217, 155, 140}
+\definecolor{sage}{RGB}{163, 184, 156}
+\definecolor{beige}{RGB}{244, 241, 234}
+\definecolor{lavender}{RGB}{212, 197, 216}
+
+% Node Styles
+\tikzstyle{terminal} = [ellipse, minimum width=2.8cm, minimum height=1cm, text centered, 
+    draw=terracotta, fill=terracotta!35, line width=2pt, font=\bfseries]
+\tikzstyle{process} = [rectangle, rounded corners=8pt, minimum width=3.2cm, minimum height=1cm, 
+    text centered, draw=terracotta, fill=cream, line width=1.2pt, font=\small]
+\tikzstyle{decision} = [diamond, aspect=2, minimum width=2cm, 
+    text centered, draw=coral, fill=coral!20, line width=1.2pt, font=\small]
+\tikzstyle{feature} = [rectangle, rounded corners=8pt, minimum width=3.2cm, minimum height=1cm, 
+    text centered, draw=sage!80!black, fill=sage!25, line width=1.2pt, font=\small]
+\tikzstyle{privacy} = [rectangle, rounded corners=8pt, minimum width=3.2cm, minimum height=1cm, 
+    text centered, draw=lavender!70!black, fill=lavender!30, line width=1.2pt, font=\small]
+\tikzstyle{alert} = [rectangle, rounded corners=8pt, minimum width=3.2cm, minimum height=1cm, 
+    text centered, draw=red!70, fill=red!15, line width=1.5pt, font=\small]
+\tikzstyle{arrow} = [-{Stealth[scale=1.2]}, thick, terracotta]
+
+\begin{document}
+\begin{tikzpicture}[node distance=1.8cm and 2.5cm]
+
+% ===== TITLE =====
+\node[font=\Large\bfseries, text=terracotta] (title) {Antigravity Wellness App - User Flow};
+
+% ===== 1: START =====
+\node (start) [terminal, below=1cm of title] {START};
+
+% ===== 2: SECURITY CHECK =====
+\node (security) [decision, below=of start] {PIN/Bio\\Enabled?};
+
+% ===== 3: ENTER PIN =====
+\node (enterpin) [privacy, right=3cm of security] {Enter PIN/Biometric};
+
+% ===== 4: HOME DASHBOARD =====
+\node (home) [process, below=2.2cm of security, fill=beige, minimum width=4cm] {\textbf{Home Dashboard}};
+
+% Connect start to security to home
+\draw [arrow] (start) -- (security);
+\draw [arrow] (security) -- node[above, font=\scriptsize] {Yes} (enterpin);
+\draw [arrow] (security) -- node[left, font=\scriptsize] {No} (home);
+\draw [arrow] (enterpin) |- (home);
+
+% ===== 5: FEATURE SELECTION =====
+\node (selectfeature) [decision, below=of home] {Select\\Feature};
+\draw [arrow] (home) -- (selectfeature);
+
+% ===== BRANCH 1: CYCLE TRACKING =====
+% 6: Cycle Tracker
+\node (cycle) [feature, below left=2cm and 5cm of selectfeature] {Cycle Tracker};
+% 7: View Overview
+\node (overview) [process, below=of cycle] {View Overview};
+% 8: Log Period
+\node (logperiod) [decision, below=of overview] {Log\\Period?};
+% 9: Select Start/End
+\node (startend) [process, below=of logperiod] {Log Start/End Date};
+% 10: Health Check
+\node (healthcheck) [decision, below=of startend] {Cycle\\Normal?};
+% 11: Health Alert
+\node (alert) [alert, right=2.5cm of healthcheck] {Health Alert};
+
+\draw [arrow] (selectfeature) -| (cycle);
+\draw [arrow] (cycle) -- (overview);
+\draw [arrow] (overview) -- (logperiod);
+\draw [arrow] (logperiod) -- node[left, font=\scriptsize] {Yes} (startend);
+\draw [arrow] (startend) -- (healthcheck);
+\draw [arrow] (healthcheck) -- node[above, font=\scriptsize] {No} (alert);
+
+% ===== BRANCH 2: NUTRITION =====
+% 12: Nutrition
+\node (nutrition) [feature, below left=2cm and 1.5cm of selectfeature] {Nutrition};
+% 13: Select Phase
+\node (phase) [process, below=of nutrition] {Select Cycle Phase};
+% 14: View Meals
+\node (meals) [process, below=of phase] {View Meal Plans};
+% 15: Add to Cart
+\node (cart) [process, below=of meals] {Add to Cart};
+% 16: Checkout
+\node (checkout) [process, below=of cart] {Checkout \& Order};
+
+\draw [arrow] (selectfeature) -| (nutrition);
+\draw [arrow] (nutrition) -- (phase);
+\draw [arrow] (phase) -- (meals);
+\draw [arrow] (meals) -- (cart);
+\draw [arrow] (cart) -- (checkout);
+
+% ===== BRANCH 3: COMMUNITY =====
+% 17: Community
+\node (community) [feature, below right=2cm and 1.5cm of selectfeature] {Community};
+% 18: Browse Posts
+\node (posts) [process, below=of community] {Browse Posts};
+% 19: Interact
+\node (interact) [decision, below=of posts] {Create\\Post?};
+% 20: Anonymous Toggle
+\node (anonymous) [privacy, below=of interact] {Toggle Anonymous};
+% 21: Post
+\node (post) [process, below=of anonymous] {Submit Post};
+
+\draw [arrow] (selectfeature) -| (community);
+\draw [arrow] (community) -- (posts);
+\draw [arrow] (posts) -- (interact);
+\draw [arrow] (interact) -- node[left, font=\scriptsize] {Yes} (anonymous);
+\draw [arrow] (anonymous) -- (post);
+
+% ===== BRANCH 4: PROFILE =====
+% 22: Profile
+\node (profile) [privacy, below right=2cm and 5cm of selectfeature] {Profile \& Privacy};
+% 23: Privacy Settings
+\node (settings) [privacy, below=of profile] {Privacy Settings};
+% 24: Configure
+\node (configure) [process, below=of settings] {Enable PIN/Discreet};
+
+\draw [arrow] (selectfeature) -| (profile);
+\draw [arrow] (profile) -- (settings);
+\draw [arrow] (settings) -- (configure);
+
+% ===== 25: CONTINUE DECISION =====
+\node (continue) [decision, below=8cm of selectfeature] {Continue\\Using App?};
+
+% Connect all branches to continue
+\draw [arrow] (healthcheck) -- node[left, font=\scriptsize] {Yes} ++(0,-1.5) -| (continue);
+\draw [arrow] (alert) |- (continue);
+\draw [arrow] (logperiod.east) -- ++(0.5,0) |- node[near start, right, font=\scriptsize] {No} (continue);
+\draw [arrow] (checkout) |- (continue);
+\draw [arrow] (post) |- (continue);
+\draw [arrow] (interact.east) -- ++(0.5,0) |- node[near start, right, font=\scriptsize] {No} (continue);
+\draw [arrow] (configure) |- (continue);
+
+% Loop back to home
+\draw [arrow] (continue.east) -- ++(2.5,0) node[above, midway, font=\scriptsize] {Yes} |- (home);
+
+% ===== 26: END =====
+\node (end) [terminal, below=of continue] {END};
+\draw [arrow] (continue) -- node[right, font=\scriptsize] {No} (end);
+
+\end{tikzpicture}
+\end{document}

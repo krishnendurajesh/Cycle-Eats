@@ -1,0 +1,1005 @@
+.cycle-page {
+    padding-top: var(--space-lg);
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: var(--space-lg);
+}
+
+.page-title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-xs);
+}
+
+.page-subtitle {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+/* Tab Navigation */
+.tracker-tabs {
+    display: flex;
+    gap: var(--space-xs);
+    background: var(--color-secondary-light);
+    padding: var(--space-xs);
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--space-xl);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+    background: transparent;
+    transition: all var(--transition-normal);
+}
+
+.tab-btn.active {
+    background: var(--color-surface);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.tab-btn:hover:not(.active) {
+    color: var(--color-text-primary);
+}
+
+.tab-content {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Circular Tracker */
+.cycle-tracker-card {
+    margin-bottom: var(--space-xl);
+    text-align: center;
+}
+
+.circular-tracker {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto var(--space-lg);
+}
+
+.cycle-circle-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.tracker-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 120px;
+}
+
+.tracker-day {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+}
+
+.tracker-phase {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+}
+
+.tracker-emoji {
+    font-size: 1.5rem;
+    margin: var(--space-xs) 0;
+}
+
+.tracker-desc {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-tight);
+}
+
+.tracker-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+.legend-pill {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-full);
+    background: var(--color-secondary-light);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    transition: all var(--transition-normal);
+}
+
+.legend-pill.active {
+    background: var(--color-secondary);
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-medium);
+}
+
+.legend-color {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+}
+
+/* Predictions Grid */
+.predictions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+}
+
+.prediction-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    background: var(--gradient-rose);
+}
+
+.prediction-card.ovulation {
+    background: var(--gradient-sage);
+}
+
+.prediction-icon {
+    font-size: 1.75rem;
+}
+
+.prediction-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.prediction-label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+}
+
+.prediction-value {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+}
+
+/* Guidance Card */
+.guidance-card {
+    text-align: left;
+}
+
+.guidance-phase {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+
+.guidance-emoji {
+    font-size: 1.5rem;
+}
+
+.guidance-phase h3 {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+}
+
+.guidance-tips {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.guidance-tips li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-primary);
+    line-height: var(--line-height-normal);
+}
+
+.tip-bullet {
+    color: var(--color-accent-sage);
+    font-weight: var(--font-weight-bold);
+    flex-shrink: 0;
+}
+
+/* Calendar Card */
+.calendar-card {
+    margin-bottom: var(--space-lg);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-lg);
+}
+
+.calendar-nav {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background: var(--color-secondary-light);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-normal);
+}
+
+.calendar-nav:hover {
+    background: var(--color-secondary);
+    color: var(--color-text-primary);
+}
+
+.calendar-month {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: var(--space-sm);
+}
+
+.weekday {
+    text-align: center;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-muted);
+    padding: var(--space-xs);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: var(--space-lg);
+}
+
+.calendar-cell {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    position: relative;
+}
+
+.calendar-cell.empty {
+    cursor: default;
+}
+
+.calendar-cell:not(.empty):hover {
+    background: var(--color-secondary-light);
+}
+
+.calendar-cell.today {
+    background: var(--gradient-primary);
+}
+
+.calendar-cell.today .cell-day {
+    color: white;
+    font-weight: var(--font-weight-bold);
+}
+
+.calendar-cell.selected {
+    box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.calendar-cell.period {
+    background: var(--color-phase-menstrual);
+    opacity: 0.9;
+}
+
+.calendar-cell.period .cell-day {
+    color: white;
+}
+
+.calendar-cell.fertile:not(.period):not(.ovulation) {
+    background: rgba(163, 184, 156, 0.2);
+}
+
+.cell-day {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+}
+
+.cell-indicator {
+    font-size: 8px;
+}
+
+.period-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: var(--radius-full);
+    background: white;
+}
+
+.ovulation-star {
+    color: var(--color-phase-ovulation);
+    font-size: 10px;
+}
+
+.calendar-cell.today .ovulation-star {
+    color: white;
+}
+
+.calendar-keys {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-secondary-light);
+}
+
+.key-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+}
+
+.key-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-sm);
+}
+
+.key-dot.period {
+    background: var(--color-phase-menstrual);
+}
+
+.key-dot.ovulation {
+    background: var(--color-phase-ovulation);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 8px;
+}
+
+.key-dot.fertile {
+    background: rgba(163, 184, 156, 0.4);
+    border: 1px dashed var(--color-accent-sage);
+}
+
+/* Cycle Stats */
+.cycle-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-sm);
+}
+
+.stat-card {
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    margin-bottom: var(--space-xs);
+}
+
+.stat-label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+}
+
+/* Log Section */
+.log-section {
+    margin-bottom: var(--space-xl);
+}
+
+.log-section-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-md);
+}
+
+/* Period Toggle */
+.period-toggle-card {
+    overflow: visible;
+}
+
+.period-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.toggle-label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+}
+
+.toggle-btn {
+    width: 52px;
+    height: 28px;
+    border-radius: var(--radius-full);
+    background: var(--color-secondary);
+    position: relative;
+    transition: all var(--transition-normal);
+}
+
+.toggle-btn.active {
+    background: var(--color-phase-menstrual);
+}
+
+.toggle-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--radius-full);
+    background: white;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-normal);
+}
+
+.toggle-btn.active .toggle-thumb {
+    transform: translateX(24px);
+}
+
+/* Flow Options */
+.flow-options {
+    margin-top: var(--space-lg);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-secondary-light);
+    animation: slideUp 0.3s ease-out;
+}
+
+.flow-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-md);
+}
+
+.flow-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-sm);
+}
+
+.flow-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-md) var(--space-sm);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    border: 2px solid var(--color-secondary);
+    transition: all var(--transition-normal);
+}
+
+.flow-btn:hover {
+    border-color: var(--flow-color);
+}
+
+.flow-btn.selected {
+    background: var(--flow-color);
+    border-color: var(--flow-color);
+}
+
+.flow-icon {
+    font-size: var(--font-size-xs);
+    letter-spacing: -2px;
+}
+
+.flow-name {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+}
+
+.flow-btn.selected .flow-name {
+    color: white;
+}
+
+/* Symptoms Grid */
+.symptoms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+}
+
+.symptom-chip {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    border: 2px solid var(--color-secondary);
+    transition: all var(--transition-normal);
+}
+
+.symptom-chip:hover {
+    border-color: var(--color-primary-light);
+    background: var(--color-secondary-light);
+}
+
+.symptom-chip.selected {
+    border-color: var(--color-primary);
+    background: var(--color-secondary);
+}
+
+.symptom-icon {
+    font-size: 1.25rem;
+}
+
+.symptom-name {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+}
+
+/* Mood Grid */
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-sm);
+}
+
+.mood-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-md) var(--space-sm);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    border: 2px solid transparent;
+    transition: all var(--transition-normal);
+}
+
+.mood-chip:hover {
+    background: var(--color-secondary-light);
+    transform: translateY(-2px);
+}
+
+.mood-chip.selected {
+    border-color: var(--mood-color);
+    background: color-mix(in srgb, var(--mood-color) 20%, transparent);
+}
+
+.mood-chip .mood-emoji {
+    font-size: 1.5rem;
+}
+
+.mood-name {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+}
+
+.mood-chip.selected .mood-name {
+    color: var(--color-text-primary);
+}
+
+/* Log Actions */
+.log-actions {
+    margin-top: var(--space-xl);
+    text-align: center;
+}
+
+.save-log-btn {
+    width: 100%;
+    padding: var(--space-md) var(--space-xl);
+    border-radius: var(--radius-xl);
+    background: var(--gradient-primary);
+    color: white;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-normal);
+}
+
+.save-log-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.save-log-btn:active {
+    transform: scale(0.98);
+}
+
+.log-confirmation {
+    margin-top: var(--space-md);
+    padding: var(--space-md);
+    background: var(--gradient-sage);
+    border-radius: var(--radius-lg);
+    color: white;
+    font-size: var(--font-size-sm);
+    animation: slideUp 0.3s ease-out;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.undo-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    transition: all var(--transition-normal);
+}
+
+.undo-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Health Alert Banner */
+.health-alert-banner {
+    margin-bottom: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.health-alert {
+    border-left: 4px solid var(--color-coral);
+}
+
+.health-alert.warning {
+    border-left-color: #e67e22;
+}
+
+.health-alert.caution {
+    border-left-color: #e74c3c;
+}
+
+.health-alert.info {
+    border-left-color: #3498db;
+}
+
+.alert-content {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+}
+
+.alert-icon {
+    font-size: 1.5rem;
+}
+
+.alert-text {
+    flex: 1;
+}
+
+.alert-text h4 {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 2px;
+}
+
+.alert-text p {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+}
+
+.alert-close {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-full);
+    background: var(--color-secondary);
+    font-size: var(--font-size-base);
+}
+
+.alert-action {
+    margin-top: var(--space-sm);
+    padding-top: var(--space-sm);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.alert-tip {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+}
+
+/* Stats Row */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+}
+
+.stat-card.warning {
+    border: 2px solid #e67e22;
+    background: rgba(230, 126, 34, 0.05);
+}
+
+.stat-warning {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: #e67e22;
+    margin-top: var(--space-xs);
+    font-weight: var(--font-weight-medium);
+}
+
+.stat-unit {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+.section-badge {
+    font-size: var(--font-size-xs);
+    padding: 2px 8px;
+    background: var(--gradient-sage);
+    color: white;
+    border-radius: var(--radius-full);
+}
+
+/* Period Active Card */
+.period-active-card {
+    margin-bottom: var(--space-md);
+}
+
+.period-active-content {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.period-pulse {
+    font-size: 1.5rem;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.period-active-info h4 {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+}
+
+.period-active-info p {
+    font-size: var(--font-size-sm);
+    opacity: 0.9;
+}
+
+/* Period Actions */
+.period-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+}
+
+.period-action-card {
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    position: relative;
+}
+
+.period-action-card:hover:not(.disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.period-action-card.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.period-action-card.start {
+    border-left: 4px solid var(--color-coral);
+}
+
+.period-action-card.end {
+    border-left: 4px solid var(--color-accent-sage);
+}
+
+.period-action-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: var(--space-sm);
+}
+
+.period-action-card h4 {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-xs);
+}
+
+.period-action-card p {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+}
+
+.action-disabled {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    margin-top: var(--space-xs);
+    font-style: italic;
+}
+
+/* Period Info Note */
+.period-info-note {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    background: var(--color-secondary-light);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+}
+
+.period-info-note span {
+    font-size: 1rem;
+}
+
+/* Period History */
+.period-history {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.history-dates {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+.history-icon {
+    font-size: 1rem;
+}
+
+.history-stats {
+    display: flex;
+    gap: var(--space-md);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+}
+
+.history-stats .warning {
+    color: #e67e22;
+    font-weight: var(--font-weight-medium);
+}
+
+.delete-log-btn {
+    background: var(--color-secondary-light);
+    color: var(--color-text-muted);
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: all var(--transition-normal);
+    opacity: 0.6;
+}
+
+.delete-log-btn:hover {
+    background: #ffeeee;
+    color: var(--color-coral);
+    transform: scale(1.05);
+    opacity: 1;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Edge Case Alert */
+.edge-case-alert {
+    margin-bottom: var(--space-lg);
+}
+
+.edge-alert {
+    border-left: 4px solid var(--color-primary);
+}
+
+.edge-alert.info {
+    border-left-color: #3498db;
+}
+
+.edge-alert.warning {
+    border-left-color: #e67e22;
+}
+
+.alert-action-btn {
+    margin-top: var(--space-md);
+    padding: var(--space-sm) var(--space-lg);
+    background: var(--color-primary);
+    color: white;
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    transition: all var(--transition-normal);
+}
+
+.alert-action-btn:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 360px) {
+    .flow-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mood-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .symptoms-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cycle-stats {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+    }
+}

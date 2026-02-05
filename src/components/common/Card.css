@@ -1,0 +1,89 @@
+.card {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(232, 213, 200, 0.3);
+}
+
+/* Padding variants */
+.card-padding-small {
+    padding: var(--space-md);
+}
+
+.card-padding-medium {
+    padding: var(--space-lg);
+}
+
+.card-padding-large {
+    padding: var(--space-xl);
+}
+
+/* Style variants */
+.card-default {
+    background: var(--color-surface);
+}
+
+.card-gradient {
+    background: var(--gradient-card);
+}
+
+.card-warm {
+    background: var(--gradient-warm);
+    border: 1px solid rgba(232, 213, 200, 0.5);
+}
+
+.card-accent {
+    background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+    color: white;
+    border: none;
+}
+
+.card-sage {
+    background: var(--gradient-sage);
+    color: white;
+    border: none;
+}
+
+.card-rose {
+    background: var(--gradient-rose);
+    color: var(--color-text-primary);
+    border: 1px solid rgba(217, 165, 165, 0.3);
+}
+
+.card-coral {
+    background: linear-gradient(135deg, var(--color-coral-light) 0%, var(--color-coral) 100%);
+    color: var(--color-text-primary);
+    border: none;
+}
+
+/* Hover effect - Enhanced for premium feel */
+.card-hover:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+    border-color: rgba(196, 131, 107, 0.2);
+}
+
+/* Clickable */
+.card-clickable {
+    cursor: pointer;
+}
+
+.card-clickable:active {
+    transform: scale(0.98);
+}
+
+/* Card with decorative elements */
+.card-decorated::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, var(--color-accent-rose-light) 0%, transparent 70%);
+    opacity: 0.4;
+    transform: translate(30%, -30%);
+}
