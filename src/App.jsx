@@ -47,7 +47,7 @@ function AppContent() {
       <div className="app loading-screen">
         <div className="loading-content">
           <div className="loading-logo rotate-slow">🌸</div>
-          <p>Blooming...</p>
+          <p>Serving Cycle Eats...</p>
         </div>
       </div>
     );

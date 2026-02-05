@@ -94,7 +94,7 @@ function Onboarding() {
         <div className="onboarding-step text-center">
             <div className="welcome-hero">🌸</div>
             <div className="step-header">
-                <h2>Welcome to Bloom</h2>
+                <h2>Welcome to Cycle Eats</h2>
                 <p>Let's get to know you better. We'll personalize your experience to support your unique cycle and wellness needs.</p>
             </div>
         </div>

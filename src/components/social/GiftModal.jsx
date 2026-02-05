@@ -23,7 +23,7 @@ function GiftModal({ receiver, onClose }) {
 
     const gifts = [
         { id: 'chocolate', label: 'Chocolates', icon: '🍫', description: 'Sweet comfort for any mood.' },
-        { id: 'flowers', label: 'Flowers', icon: '💐', description: 'A blooming reminder of support.' },
+        { id: 'flowers', label: 'Flowers', icon: '💐', description: 'A thoughtful reminder of support.' },
         { id: 'note', label: 'Care Note', icon: '📝', description: 'Kind words to lift the spirit.' }
     ];
 

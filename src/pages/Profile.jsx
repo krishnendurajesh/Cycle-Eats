@@ -361,7 +361,7 @@ function Profile() {
                                 <div className="notification-preview">
                                     <span className="notif-icon">📱</span>
                                     <div className="notif-content">
-                                        <span className="notif-app">Bloom</span>
+                                        <span className="notif-app">Cycle Eats</span>
                                         <span className="notif-text">Reminder: Check your calendar 📅</span>
                                     </div>
                                 </div>
@@ -589,7 +589,7 @@ function Profile() {
                     </button>
                 </section>
 
-                <p className="app-version">Bloom Wellness v1.0.0 • Your privacy, protected 🔒</p>
+                <p className="app-version">Cycle Eats Wellness v1.0.0 • Your privacy, protected 🔒</p>
             </div>
 
             {/* PIN Lock Modal */}

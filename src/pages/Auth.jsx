@@ -44,7 +44,7 @@ function Auth() {
                 {/* Logo & Welcome */}
                 <div className="auth-header">
                     <div className="auth-logo">🌸</div>
-                    <h1>Bloom Wellness</h1>
+                    <h1>Cycle Eats Wellness</h1>
                     <p>Your personal wellness companion</p>
                 </div>
 
